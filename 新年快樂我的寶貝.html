@@ -1,0 +1,1750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, My Pretty Princess ✨</title>
+
+  <!-- Google Fonts: Great Vibes, Playfair Display, Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       COLOR-MORPHING PALETTE & DESIGN TOKENS
+    ===================================================================== */
+    :root {
+      --bg-top: #fff0f5;
+      --bg-mid: #ffd6e7;
+      --bg-bot: #ffe8f1;
+      --text-main: #5b1d39;
+      --text-soft: #7a284b;
+      --accent-rose: #e85d8c;
+      --accent-pink: #ff85a2;
+      --gold: #e3b778;
+      --gold-light: #f8e3be;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --card-shadow: 0 22px 55px rgba(91, 29, 57, 0.13);
+      --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body.theme-blush {
+      --bg-top: #fff0f5; --bg-mid: #ffd6e7; --bg-bot: #ffe8f1;
+      --text-main: #5b1d39; --text-soft: #7a284b;
+      --glass-bg: rgba(255, 255, 255, 0.74); --glass-border: rgba(255, 255, 255, 0.94);
+    }
+    body.theme-dusk {
+      --bg-top: #8f3b62; --bg-mid: #742d51; --bg-bot: #5a2243;
+      --text-main: #fff5f8; --text-soft: #fce0eb;
+      --glass-bg: rgba(66, 22, 46, 0.58); --glass-border: rgba(248, 227, 190, 0.42);
+      --card-shadow: 0 24px 60px rgba(28, 7, 20, 0.42);
+    }
+    body.theme-velvet {
+      --bg-top: #3b152c; --bg-mid: #2b0f22; --bg-bot: #200a1a;
+      --text-main: #fff4f8; --text-soft: #fce0eb;
+      --glass-bg: rgba(45, 16, 38, 0.64); --glass-border: rgba(248, 227, 190, 0.42);
+      --card-shadow: 0 24px 60px rgba(15, 4, 18, 0.52);
+    }
+    body.theme-dawn {
+      --bg-top: #4f1f3a; --bg-mid: #8e4568; --bg-bot: #d98ea6;
+      --text-main: #fff5f8; --text-soft: #ffe4ee;
+      --glass-bg: rgba(48, 17, 40, 0.56); --glass-border: rgba(248, 227, 190, 0.48);
+      --card-shadow: 0 24px 60px rgba(18, 5, 18, 0.46);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: var(--text-soft);
+      background-color: #fff0f5;
+      overflow-x: hidden;
+      transition: color 0.85s var(--ease-silky);
+    }
+
+    .font-script { font-family: 'Great Vibes', Georgia, serif; }
+    .font-serif-poetic { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Dynamic Background & Bokeh */
+    #dynamicBg {
+      position: fixed; inset: 0; z-index: 0;
+      background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      transition: background 1.2s ease;
+    }
+    .bokeh-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .bokeh-orb {
+      position: absolute; border-radius: 9999px; filter: blur(75px); opacity: 0.36;
+      animation: orbDrift 18s ease-in-out infinite alternate;
+    }
+    .bokeh-1 { width: 42vw; height: 42vw; max-width: 420px; max-height: 420px; background: #ff9eb8; top: -10%; left: -8%; }
+    .bokeh-2 { width: 46vw; height: 46vw; max-width: 460px; max-height: 460px; background: #f6d3a0; bottom: -8%; right: -10%; opacity: 0.28; animation-delay: -6s; }
+    .bokeh-3 { width: 34vw; height: 34vw; max-width: 340px; max-height: 340px; background: #e85d8c; top: 42%; left: 30%; opacity: 0.22; animation-delay: -11s; }
+    @keyframes orbDrift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(34px, -26px) scale(1.08); } }
+
+    #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+
+    /* Scroll Progress Ribbon */
+    #scrollRibbon {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%; z-index: 85;
+      background: linear-gradient(90deg, #e85d8c, #ff85a2, #f8e3be);
+      box-shadow: 0 0 12px rgba(232, 93, 140, 0.65);
+      transition: width 0.1s linear;
+    }
+
+    /* Main Layout */
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 4.8rem 1rem 7.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.4rem;
+    }
+    section { scroll-margin-top: 4.5rem; width: 100%; }
+
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      border-radius: 28px;
+      padding: 1.75rem 1.35rem;
+      transition: background 0.9s ease, border-color 0.9s ease, box-shadow 0.5s var(--ease-silky);
+    }
+    @media (min-width: 640px) {
+      .glass-card { padding: 2.5rem 2.25rem; border-radius: 32px; }
+      main { padding: 5.5rem 1.5rem 8.2rem; gap: 4.4rem; }
+    }
+
+    .chapter-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+      margin: 0 0 0.4rem;
+    }
+    body.theme-dusk .chapter-kicker,
+    body.theme-velvet .chapter-kicker,
+    body.theme-dawn .chapter-kicker { color: var(--gold-light); }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7rem, 5vw, 2.35rem);
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0 0 0.5rem;
+      line-height: 1.2;
+      transition: color 0.8s ease;
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+      margin: 0 0 1.5rem;
+      transition: color 0.8s ease;
+    }
+    .text-center { text-align: center; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--ease-silky), transform 0.85s var(--ease-silky);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* Buttons */
+    .btn-romantic {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      background: linear-gradient(115deg, #e85d8c, #ff85a2 52%, #e3b778);
+      background-size: 200% auto; color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.72); border-radius: 9999px;
+      padding: 0.72rem 1.5rem;
+      font-family: 'Quicksand', sans-serif; font-size: 0.9rem; font-weight: 700;
+      text-decoration: none; box-shadow: 0 10px 24px rgba(232, 93, 140, 0.34);
+      cursor: pointer; transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background-position 0.5s ease;
+    }
+    .btn-romantic:hover { transform: translateY(-2px) scale(1.03); background-position: right center; }
+    .btn-romantic:active { transform: scale(0.96); }
+
+    .btn-soft {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.9); color: #5b1d39;
+      border: 1px solid rgba(255, 255, 255, 0.98); border-radius: 9999px;
+      padding: 0.65rem 1.25rem;
+      font-family: 'Quicksand', sans-serif; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(91, 29, 57, 0.14);
+      transition: transform 0.22s var(--ease-spring);
+    }
+    .btn-soft:hover { transform: translateY(-2px); }
+    .btn-soft:active { transform: scale(0.96); }
+
+    /* =====================================================================
+       0. OPENING MAGIC CURTAIN & WAX SEAL
+    ===================================================================== */
+    #portalGate {
+      position: fixed; inset: 0; z-index: 90;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      transition: visibility 0s 1.45s;
+    }
+    #portalGate.is-open { pointer-events: none; visibility: hidden; }
+    .curtain-panel {
+      position: absolute; top: 0; bottom: 0; width: 50.6%;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 194, 217, 0.24), transparent 65%),
+        linear-gradient(160deg, #5d1e3e 0%, #8f355f 48%, #47152f 100%);
+      transition: transform 1.3s cubic-bezier(0.76, 0, 0.24, 1);
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.36);
+    }
+    .curtain-left { left: 0; border-right: 1px solid rgba(248, 227, 190, 0.38); }
+    .curtain-right { right: 0; border-left: 1px solid rgba(248, 227, 190, 0.38); }
+    #portalGate.is-open .curtain-left { transform: translateX(-102%); }
+    #portalGate.is-open .curtain-right { transform: translateX(102%); }
+    .portal-content {
+      position: relative; z-index: 10; display: flex; flex-direction: column;
+      align-items: center; text-align: center; padding: 1.5rem;
+      transition: opacity 0.55s ease, transform 0.75s var(--ease-silky);
+    }
+    #portalGate.is-open .portal-content { opacity: 0; transform: scale(1.08); }
+    .portal-pill {
+      border-radius: 9999px; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(248, 227, 190, 0.55);
+      padding: 0.35rem 1.15rem; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.22em; color: #f8e3be; margin-bottom: 1.25rem;
+    }
+    .portal-title {
+      font-family: 'Great Vibes', Georgia, serif;
+      font-size: clamp(2.8rem, 11vw, 4.2rem); color: #fff5f8;
+      margin: 0 0 0.4rem; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); line-height: 1.1;
+    }
+    .portal-sub {
+      font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+      font-size: 1rem; color: #fce0eb; margin: 0 0 1.8rem; max-width: 300px;
+    }
+    .seal-trigger {
+      position: relative; width: 148px; height: 148px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none; touch-action: none;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .seal-trigger:hover { transform: scale(1.06); }
+    .seal-progress-ring { position: absolute; inset: 0; transform: rotate(-90deg); pointer-events: none; }
+    .seal-progress-circle { stroke-dasharray: 440; stroke-dashoffset: 440; transition: stroke-dashoffset 0.1s linear; }
+    .portal-hint {
+      margin-top: 1.4rem; font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; color: #f8e3be;
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes softPulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+    /* =====================================================================
+       TOP CONTROLS & BOTTOM PILL NAV
+    ===================================================================== */
+    .top-controls {
+      position: fixed; top: 0.85rem; right: 0.85rem; z-index: 70;
+      display: flex; align-items: center; gap: 0.45rem;
+    }
+    .control-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.48rem 0.88rem; border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      color: #5b1d39;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 22px rgba(91, 29, 57, 0.16);
+      font-family: 'Quicksand', sans-serif; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .sound-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .sound-bar { width: 2.5px; height: 4px; border-radius: 2px; background: #e85d8c; }
+    .is-playing .sound-bar { animation: soundBounce 0.75s ease-in-out infinite alternate; }
+    .is-playing .sound-bar:nth-child(2) { animation-delay: 0.2s; }
+    .is-playing .sound-bar:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes soundBounce { 0% { height: 3px; } 100% { height: 11px; } }
+
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: max(0.65rem, env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%);
+      z-index: 70; max-width: calc(100vw - 1rem);
+    }
+    .bottom-nav {
+      display: flex; align-items: center; gap: 0.14rem;
+      padding: 0.36rem 0.46rem; border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 14px 34px rgba(91, 29, 57, 0.2);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .bottom-nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      padding: 0.38rem 0.64rem; border-radius: 9999px;
+      font-size: 0.7rem; font-weight: 700; color: #7a284b;
+      white-space: nowrap; text-decoration: none; transition: all 0.25s ease;
+    }
+    .nav-btn.is-active {
+      color: #fff; background: linear-gradient(120deg, #e85d8c, #ff85a2);
+      box-shadow: 0 6px 14px rgba(232, 93, 140, 0.35);
+    }
+
+    /* =====================================================================
+       1. BLOOMING ROSE, GARDEN & 3D FLIP REMINDER CARDS
+    ===================================================================== */
+    .rose-container { display: inline-flex; cursor: pointer; margin: 0.5rem 0; }
+    .rose-petal { transform-origin: 110px 110px; transition: transform 1.2s var(--ease-silky), opacity 1s ease; }
+    .rose-container:not(.is-bloomed) .rp-outer { transform: scale(0.35) rotate(-15deg); opacity: 0.35; }
+    .rose-container:not(.is-bloomed) .rp-mid { transform: scale(0.48) rotate(12deg); opacity: 0.6; }
+    .rose-container.is-bloomed .rp-outer { transform: scale(1); opacity: 1; }
+    .rose-container.is-bloomed .rp-mid { transform: scale(1); opacity: 1; transition-delay: 0.18s; }
+
+    .garden-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+      text-align: center; margin: 1rem 0;
+    }
+    .garden-bud { cursor: pointer; transform-origin: bottom center; animation: gentleSway 4.2s ease-in-out infinite; }
+    .garden-bud:nth-child(2) { animation-delay: -1.4s; }
+    .garden-bud:nth-child(3) { animation-delay: -2.6s; }
+    @keyframes gentleSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    .bud-petal-l, .bud-petal-r, .bud-petal-c { transform-origin: 60px 66px; transition: transform 0.85s var(--ease-spring), fill 0.8s ease; }
+    .garden-bud.is-bloomed .bud-petal-l { transform: rotate(-38deg) scale(1.12); fill: #ff9eb8; }
+    .garden-bud.is-bloomed .bud-petal-r { transform: rotate(38deg) scale(1.12); fill: #ff9eb8; }
+    .garden-bud.is-bloomed .bud-petal-c { transform: translateY(-6px) scale(1.14); fill: #ffd6e7; }
+
+    .reminder-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-top: 1.5rem;
+    }
+    @media (min-width: 640px) { .reminder-grid { grid-template-columns: repeat(4, 1fr); } }
+    .flip-card { perspective: 900px; height: 124px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d; transition: transform 0.65s var(--ease-silky);
+    }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 18px; padding: 0.85rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px rgba(91, 29, 57, 0.1);
+    }
+    .flip-front { background: linear-gradient(145deg, #fff5f8, #ffdce8); color: #5b1d39; font-weight: 700; font-size: 0.86rem; }
+    .flip-back { background: linear-gradient(145deg, #e85d8c, #ff85a2); color: #fff; transform: rotateY(180deg); font-size: 0.78rem; font-weight: 600; line-height: 1.4; }
+
+    /* =====================================================================
+       2. OUR FAVORITE MOMENTS — AUTO-LOADED 3D POLAROIDS
+    ===================================================================== */
+    .polaroid-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.6rem;
+    }
+    @media (min-width: 560px) { .polaroid-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 860px) { .polaroid-grid { grid-template-columns: repeat(4, 1fr); gap: 1.2rem; } }
+
+    .polaroid-scene { perspective: 1100px; cursor: pointer; }
+    .polaroid-tilt-0 { transform: rotate(-2deg); }
+    .polaroid-tilt-1 { transform: rotate(1.8deg); }
+    .polaroid-tilt-2 { transform: rotate(-1.5deg); }
+    .polaroid-tilt-3 { transform: rotate(2.2deg); }
+    .polaroid-scene:hover { transform: rotate(0deg) translateY(-4px); transition: transform 0.35s var(--ease-spring); }
+
+    .polaroid-inner {
+      position: relative; width: 100%; height: 305px;
+      transform-style: preserve-3d; transition: transform 0.75s var(--ease-silky);
+    }
+    .polaroid-scene.is-flipped .polaroid-inner { transform: rotateY(180deg); }
+    .polaroid-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: #fffdfb; border-radius: 8px; padding: 10px 10px 44px;
+      box-shadow: 0 14px 32px rgba(91, 29, 57, 0.16);
+      display: flex; flex-direction: column;
+    }
+    .polaroid-back {
+      transform: rotateY(180deg);
+      justify-content: center; align-items: center; text-align: center;
+      padding: 1.2rem; background: linear-gradient(145deg, #fff5f8, #ffe4ec);
+    }
+    .washi-tape {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 68px; height: 20px; background: rgba(255, 194, 217, 0.78);
+      border-left: 2px dashed rgba(255, 255, 255, 0.7); border-right: 2px dashed rgba(255, 255, 255, 0.7);
+      z-index: 5; box-shadow: 0 2px 6px rgba(91, 29, 57, 0.1);
+    }
+    .polaroid-photo-frame {
+      position: relative; flex: 1; width: 100%; border-radius: 4px; overflow: hidden;
+      background: linear-gradient(145deg, #ffd6e7, #f8e3be);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .polaroid-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; display: block;
+    }
+    .polaroid-fallback {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 1rem; color: #7a284b;
+    }
+    .polaroid-fallback.is-hidden { display: none; }
+    .polaroid-caption {
+      position: absolute; bottom: 8px; left: 10px; right: 32px;
+      font-family: 'Great Vibes', Georgia, serif; font-size: 1.05rem; line-height: 1.15;
+      color: #5b1d39; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .flip-heart-badge {
+      position: absolute; bottom: 9px; right: 9px;
+      width: 22px; height: 22px; border-radius: 9999px;
+      background: #ffe4ec; color: #e85d8c; font-size: 0.7rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(232, 93, 140, 0.25);
+    }
+
+    /* =====================================================================
+       3. SCRATCH-OFF LOVE VOUCHERS
+    ===================================================================== */
+    .scratch-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.1rem;
+    }
+    @media (min-width: 640px) { .scratch-grid { grid-template-columns: repeat(2, 1fr); } }
+    .scratch-wrap {
+      position: relative; border-radius: 22px; overflow: hidden; height: 158px;
+      background: rgba(255, 255, 255, 0.96); border: 1px solid rgba(227, 183, 120, 0.6);
+      box-shadow: 0 12px 26px rgba(91, 29, 57, 0.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.1rem; text-align: center;
+    }
+    .scratch-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      touch-action: none; cursor: crosshair; transition: opacity 0.55s ease;
+    }
+    .scratch-canvas.is-cleared { opacity: 0; pointer-events: none; }
+
+    /* =====================================================================
+       4. SPINNING DATE & TREAT WHEEL
+    ===================================================================== */
+    .wheel-stage {
+      position: relative; width: min(300px, 82vw); height: min(300px, 82vw);
+      margin: 0 auto 1.3rem;
+    }
+    .wheel-pointer {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; z-index: 15;
+      border-left: 13px solid transparent; border-right: 13px solid transparent;
+      border-top: 24px solid #e3b778; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    }
+    #wheelCanvas {
+      width: 100%; height: 100%; display: block; border-radius: 9999px;
+      box-shadow: 0 16px 36px rgba(24, 6, 18, 0.35);
+      transition: transform 4.6s cubic-bezier(0.16, 0.85, 0.25, 1);
+    }
+    .wheel-center-btn {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 64px; height: 64px; border-radius: 9999px;
+      background: #5b1d39; border: 4px solid #f8e3be;
+      color: #fff5f8; font-weight: 700; font-size: 0.72rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); cursor: pointer; z-index: 10;
+    }
+    .wheel-result {
+      max-width: 420px; margin: 1rem auto 0; border-radius: 20px; padding: 1rem 1.2rem;
+      background: rgba(255, 255, 255, 0.94); color: #5b1d39;
+      box-shadow: 0 10px 24px rgba(24, 6, 18, 0.18);
+    }
+
+    /* =====================================================================
+       5. COUPLE MINI-QUIZ
+    ===================================================================== */
+    .quiz-card {
+      max-width: 560px; margin: 0 auto; border-radius: 22px; padding: 1.4rem;
+      background: rgba(255, 255, 255, 0.94); color: #5b1d39;
+      box-shadow: 0 12px 28px rgba(24, 6, 18, 0.18);
+    }
+    .quiz-opt {
+      display: block; width: 100%; text-align: left;
+      padding: 0.8rem 1rem; margin-bottom: 0.55rem; border-radius: 14px;
+      border: 1px solid #ffd6e7; background: #fff0f5; color: #5b1d39;
+      font-family: 'Quicksand', sans-serif; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .quiz-opt:hover { background: #ffd6e7; }
+
+    /* =====================================================================
+       6. ARCADE GAME & GOLDEN MYSTERY GIFT BOX
+    ===================================================================== */
+    .game-frame {
+      position: relative; max-width: 520px; margin: 0 auto;
+      border-radius: 24px; overflow: hidden; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+    }
+    #gameCanvas {
+      width: 100%; height: 310px; display: block;
+      background: linear-gradient(180deg, #2d1230 0%, #6d2e52 60%, #c97296 100%);
+      touch-action: none; cursor: pointer;
+    }
+    #gameOverlay {
+      position: absolute; inset: 0;
+      background: rgba(34, 12, 34, 0.88);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.25rem; overflow-y: auto;
+    }
+    .is-hidden { display: none !important; }
+
+    .gift-box-btn {
+      position: relative; width: 132px; height: 122px;
+      background: none; border: none; padding: 0; cursor: pointer;
+      display: flex; align-items: flex-end; justify-content: center;
+      animation: giftIdleWiggle 1.8s ease-in-out infinite; touch-action: manipulation;
+    }
+    .gift-box-btn::before {
+      content: ""; position: absolute; inset: -26px; border-radius: 9999px;
+      background: radial-gradient(circle, rgba(248, 227, 190, 0.68) 0%, rgba(255, 133, 162, 0.28) 45%, transparent 72%);
+      z-index: 0; animation: giftAuraPulse 1.9s ease-in-out infinite alternate; pointer-events: none;
+    }
+    .gift-box-btn.is-shaking { animation: giftExciteShake 0.56s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    .gift-box-btn.is-opened { animation: none; }
+    @keyframes giftIdleWiggle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(-2.5deg); }
+      55% { transform: translateY(0) rotate(2.5deg); }
+    }
+    @keyframes giftAuraPulse { 0% { transform: scale(0.92); opacity: 0.7; } 100% { transform: scale(1.16); opacity: 1; } }
+    @keyframes giftExciteShake {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.07) rotate(-11deg); }
+      40% { transform: scale(1.09) rotate(11deg); }
+      60% { transform: scale(1.1) rotate(-9deg); }
+      80% { transform: scale(1.06) rotate(7deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .gift-lid-wrap {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 34px; z-index: 3; transform-origin: left bottom;
+      transition: transform 0.75s var(--ease-spring), opacity 0.6s ease;
+    }
+    .gift-box-btn.is-opened .gift-lid-wrap {
+      transform: translate(-24%, -120px) rotate(-38deg) scale(0.9); opacity: 0;
+    }
+    .gift-body-wrap {
+      position: relative; width: 106px; height: 76px; z-index: 2;
+      border-radius: 0 0 14px 14px;
+      background: linear-gradient(135deg, #fff3c4 0%, #f1c16e 38%, #c98c32 100%);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      border: 1.5px solid #fff0b8; overflow: hidden;
+    }
+    .gift-body-wrap::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 20px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b82957, #ff85a2 48%, #b82957);
+    }
+    .gift-body-wrap::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 14px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #b82957, #ff85a2 50%, #b82957);
+    }
+    .gift-lid {
+      position: relative; width: 120px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #fff5d6 0%, #f3c878 45%, #d19338 100%);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.75);
+      border: 1.5px solid #fff3c4;
+    }
+    .gift-lid::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 20px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b82957, #ff85a2 48%, #b82957);
+    }
+    .gift-bow { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 58px; height: 25px; z-index: 4; }
+
+    .voucher-card {
+      width: 100%; max-width: 365px; border-radius: 20px;
+      background: linear-gradient(145deg, #fff9f0, #fff0f5, #f8e3be);
+      border: 2px solid #e3b778; padding: 1.15rem; text-align: center;
+      color: #5b1d39; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+      animation: voucherPopUp 0.65s var(--ease-spring) forwards;
+    }
+    @keyframes voucherPopUp { 0% { opacity: 0; transform: translateY(24px) scale(0.86); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .voucher-badge {
+      display: inline-block; border-radius: 9999px; background: #e85d8c; color: #fff;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em;
+      padding: 0.22rem 0.75rem; margin-bottom: 0.4rem;
+    }
+    .voucher-code-box {
+      border-radius: 12px; background: rgba(255, 255, 255, 0.94);
+      border: 1.5px dashed #e85d8c; padding: 0.45rem 0.75rem; margin: 0.65rem 0 0.85rem;
+    }
+
+    /* =====================================================================
+       7. JAR & 8. OPEN-WHEN ENVELOPES
+    ===================================================================== */
+    .jar-btn {
+      background: none; border: none; padding: 0; cursor: pointer;
+      display: inline-block; transition: transform 0.25s var(--ease-spring);
+    }
+    .jar-btn:hover { transform: scale(1.06); }
+    .jar-btn.is-shaking { animation: giftExciteShake 0.48s ease; }
+
+    .envelope-grid {
+      display: grid; grid-template-columns: 1fr; gap: 0.85rem;
+      max-width: 680px; margin: 0 auto;
+    }
+    @media (min-width: 560px) { .envelope-grid { grid-template-columns: repeat(2, 1fr); } }
+    .env-btn {
+      display: flex; align-items: center; gap: 0.75rem; border-radius: 18px;
+      background: linear-gradient(145deg, #ffe8f1, #ffd6e7); border: 1px solid #fff;
+      color: #5b1d39; padding: 1rem 1.15rem;
+      font-family: 'Quicksand', sans-serif; font-size: 0.9rem; font-weight: 700; text-align: left;
+      box-shadow: 0 10px 24px rgba(15, 4, 18, 0.22); cursor: pointer;
+      transition: transform 0.25s var(--ease-spring);
+    }
+    .env-btn:hover { transform: translateY(-3px); }
+    .env-seal {
+      width: 34px; height: 34px; flex-shrink: 0; border-radius: 9999px;
+      background: #e85d8c; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(232, 93, 140, 0.4);
+    }
+
+    /* =====================================================================
+       9. NIGHT SKY & DREAM LANTERNS
+    ===================================================================== */
+    .sky-box {
+      position: relative; border-radius: 24px;
+      background: linear-gradient(180deg, #1b0b22 0%, #3d1838 100%);
+      border: 1px solid rgba(248, 227, 190, 0.35);
+      overflow: hidden; margin-bottom: 1rem;
+    }
+    #skyCanvas { width: 100%; height: 220px; display: block; cursor: pointer; }
+    .lantern-form { display: flex; flex-direction: column; gap: 0.65rem; }
+    @media (min-width: 560px) { .lantern-form { flex-direction: row; } }
+    .lantern-input {
+      flex: 1; border-radius: 9999px; border: none; outline: none;
+      background: rgba(255, 255, 255, 0.96); padding: 0.8rem 1.2rem;
+      font-family: 'Quicksand', sans-serif; font-size: 0.9rem; font-weight: 600; color: #5b1d39;
+    }
+    .sky-lantern {
+      position: absolute; bottom: -60px; pointer-events: none;
+      animation: lanternFloatUp 14s linear infinite;
+    }
+    @keyframes lanternFloatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.88); opacity: 0; }
+      12% { opacity: 0.95; }
+      55% { transform: translateY(-145px) translateX(14px) scale(1); }
+      100% { transform: translateY(-290px) translateX(-12px) scale(0.92); opacity: 0; }
+    }
+    .lantern-body {
+      min-width: 44px; max-width: 96px; padding: 0.35rem 0.45rem;
+      border-radius: 12px 12px 8px 8px;
+      background: radial-gradient(circle at 50% 65%, #fff5d6 0%, #f8c697 50%, #e85d8c 100%);
+      box-shadow: 0 0 20px rgba(248, 227, 190, 0.78);
+      font-size: 0.56rem; font-weight: 700; color: #5b1d39; text-align: center; line-height: 1.15;
+    }
+
+    /* =====================================================================
+       10. FINALE & KEEPSAKE LETTER
+    ===================================================================== */
+    #finaleCanvas {
+      width: 100%; height: 260px; display: block; border-radius: 22px;
+      background: linear-gradient(180deg, #240c24 0%, #4d1c3d 100%);
+      cursor: pointer; margin-bottom: 1.25rem;
+      border: 1px solid rgba(248, 227, 190, 0.32);
+    }
+    .hug-wrap { position: relative; display: inline-flex; }
+    .hug-pulse {
+      position: absolute; inset: -14px; border-radius: 9999px;
+      border: 2px solid rgba(255, 194, 217, 0.85); opacity: 0; pointer-events: none;
+    }
+    .hug-pulse.is-pulsing { animation: hugRing 1s ease-out forwards; }
+    @keyframes hugRing { 0% { transform: scale(0.85); opacity: 0.95; } 100% { transform: scale(1.75); opacity: 0; } }
+
+    .keepsake-card {
+      margin-top: 2rem; border-radius: 24px;
+      background: rgba(255, 250, 252, 0.95);
+      border: 1.5px solid #e3b778;
+      padding: 1.65rem 1.4rem;
+      color: #521a33;
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(18, 5, 18, 0.25);
+    }
+    .keepsake-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.98rem; line-height: 1.85;
+      white-space: pre-line; margin: 0 0 1.2rem;
+    }
+
+    /* =====================================================================
+       MODALS & TOAST
+    ===================================================================== */
+    .app-modal {
+      position: fixed; inset: 0; z-index: 95;
+      display: flex; align-items: center; justify-content: center; padding: 1.15rem;
+      background: rgba(24, 8, 22, 0.7);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .app-modal.is-open { opacity: 1; visibility: visible; }
+    .modal-card {
+      width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto;
+      border-radius: 28px; background: #fff8fb; border: 1px solid #fff;
+      padding: 1.85rem 1.5rem; color: #5b1d39;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); text-align: center;
+    }
+    .letter-scroll {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.98rem; line-height: 1.8; text-align: left; color: #521a33;
+      white-space: pre-line; margin: 1rem 0 1.4rem;
+    }
+
+    #toastNotice {
+      position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%) translateY(18px);
+      z-index: 99; background: #5b1d39; color: #fff5f8;
+      border: 1px solid rgba(248, 227, 190, 0.65); border-radius: 9999px;
+      padding: 0.55rem 1.25rem; font-size: 0.8rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.3s var(--ease-spring); white-space: nowrap;
+    }
+    #toastNotice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="theme-blush">
+  <div id="scrollRibbon"></div>
+  <div id="dynamicBg"></div>
+  <div class="bokeh-layer">
+    <div class="bokeh-orb bokeh-1"></div>
+    <div class="bokeh-orb bokeh-2"></div>
+    <div class="bokeh-orb bokeh-3"></div>
+  </div>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Top-Right Persistent Controls -->
+  <div class="top-controls">
+    <button id="musicToggleBtn" type="button" class="control-pill" aria-label="Toggle music box">
+      <span class="sound-bars"><span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span></span>
+      <span id="musicLabel">Music Off</span>
+    </button>
+    <button id="openLetterTopBtn" type="button" class="control-pill" aria-label="Open keepsake love letter">
+      <span>📜</span><span>Letter</span>
+    </button>
+  </div>
+
+  <!-- 0. Opening Magic Curtain -->
+  <div id="portalGate">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="portal-content">
+      <div class="portal-pill">2026 → 2027</div>
+      <h1 class="portal-title">For My Pretty Princess</h1>
+      <p class="portal-sub">A dreamy storybook of love, faith, and surprises made just for you.</p>
+      <div id="waxSealTrigger" class="seal-trigger" role="button" tabindex="0" aria-label="Tap or hold to open">
+        <svg class="seal-progress-ring" width="148" height="148" viewBox="0 0 156 156">
+          <circle cx="78" cy="78" r="70" fill="none" stroke="rgba(248,227,190,0.3)" stroke-width="4" />
+          <circle id="sealRingCircle" class="seal-progress-circle" cx="78" cy="78" r="70" fill="none" stroke="#f8e3be" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <svg width="118" height="118" viewBox="0 0 140 140">
+          <defs>
+            <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffd99e" />
+              <stop offset="55%" stop-color="#e3b778" />
+              <stop offset="100%" stop-color="#a87032" />
+            </radialGradient>
+          </defs>
+          <path d="M70 10 C84 8,98 14,110 25 C122 36,130 50,130 66 C130 82,123 99,112 111 C100 123,85 130,69 130 C52 130,36 121,25 109 C14 96,8 79,10 62 C12 45,22 29,36 20 C48 12,59 11,70 10 Z" fill="url(#waxGrad)" stroke="#fff3d6" stroke-width="2" />
+          <path d="M70 96 C62 90,48 79,48 67 C48 59,54 54,61 54 C65 54,68 56,70 60 C72 56,75 54,79 54 C86 54,92 59,92 67 C92 79,78 90,70 96 Z" fill="#e85d8c" />
+        </svg>
+      </div>
+      <p class="portal-hint">Tap or Hold to Open ✨</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- 1. CHAPTER I • BLOOMING GARDEN & REMINDERS -->
+    <section id="garden" data-theme="theme-blush">
+      <div class="glass-card reveal text-center">
+        <p class="chapter-kicker">Chapter I • Blooming Garden &amp; Reminders</p>
+        <h2 id="heroTypewriter" class="font-script" style="font-size: clamp(2.4rem, 9vw, 3.9rem); color: var(--text-main); margin: 0 0 0.45rem; min-height: 1.2em;"></h2>
+        <div id="heroRose" class="rose-container" title="Tap to bloom">
+          <svg width="140" height="140" viewBox="0 0 220 220">
+            <path d="M110 130 Q106 168 112 208" stroke="#4f8064" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M108 164 Q80 152 72 168 Q88 182 108 172 Z" fill="#6da383" />
+            <g class="rose-petal rp-outer"><ellipse cx="110" cy="70" rx="28" ry="34" fill="#ffb3cf"/><ellipse cx="110" cy="144" rx="28" ry="30" fill="#ff9ec2"/><ellipse cx="70" cy="108" rx="34" ry="28" fill="#ffa8c8"/><ellipse cx="150" cy="108" rx="34" ry="28" fill="#ffa8c8"/></g>
+            <g class="rose-petal rp-mid"><ellipse cx="90" cy="90" rx="26" ry="24" fill="#ff85a2" transform="rotate(-35 90 90)"/><ellipse cx="130" cy="90" rx="26" ry="24" fill="#ff85a2" transform="rotate(35 130 90)"/><ellipse cx="92" cy="126" rx="24" ry="22" fill="#f26d95" transform="rotate(35 92 126)"/><ellipse cx="128" cy="126" rx="24" ry="22" fill="#f26d95" transform="rotate(-35 128 126)"/></g>
+            <g><circle cx="110" cy="108" r="24" fill="#e85d8c"/><path d="M98 108 C98 96,122 96,122 108 C122 120,102 122,102 110" fill="none" stroke="#ffdce8" stroke-width="2.5" stroke-linecap="round"/></g>
+          </svg>
+        </div>
+        <p class="section-sub" style="margin-bottom: 1rem;">Tap each bud to bloom a promise — <strong id="gardenCount">0/3 bloomed</strong></p>
+
+        <div class="garden-row">
+          <div class="garden-bud" data-bud="0" role="button" tabindex="0">
+            <svg width="82" height="94" viewBox="0 0 120 140"><path d="M60 72 Q58 104 60 136" stroke="#5e9474" stroke-width="4" fill="none"/><ellipse class="bud-petal-l" cx="50" cy="56" rx="14" ry="24" fill="#e85d8c"/><ellipse class="bud-petal-r" cx="70" cy="56" rx="14" ry="24" fill="#e85d8c"/><ellipse class="bud-petal-c" cx="60" cy="52" rx="15" ry="26" fill="#ff85a2"/></svg>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Growth</div>
+          </div>
+          <div class="garden-bud" data-bud="1" role="button" tabindex="0">
+            <svg width="82" height="94" viewBox="0 0 120 140"><path d="M60 72 Q62 104 60 136" stroke="#5e9474" stroke-width="4" fill="none"/><ellipse class="bud-petal-l" cx="50" cy="56" rx="14" ry="24" fill="#f06292"/><ellipse class="bud-petal-r" cx="70" cy="56" rx="14" ry="24" fill="#f06292"/><ellipse class="bud-petal-c" cx="60" cy="52" rx="15" ry="26" fill="#ff9eb8"/></svg>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Quiet Effort</div>
+          </div>
+          <div class="garden-bud" data-bud="2" role="button" tabindex="0">
+            <svg width="82" height="94" viewBox="0 0 120 140"><path d="M60 72 Q58 104 60 136" stroke="#5e9474" stroke-width="4" fill="none"/><ellipse class="bud-petal-l" cx="50" cy="56" rx="14" ry="24" fill="#d84f80"/><ellipse class="bud-petal-r" cx="70" cy="56" rx="14" ry="24" fill="#d84f80"/><ellipse class="bud-petal-c" cx="60" cy="52" rx="15" ry="26" fill="#f48fb1"/></svg>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">God With Us</div>
+          </div>
+        </div>
+        <p id="gardenNote" style="min-height:1.5em;font-size:0.9rem;font-weight:700;color:var(--accent-rose);margin:0.5rem 0 0;"></p>
+
+        <div class="reminder-grid">
+          <div class="flip-card"><div class="flip-inner"><div class="flip-face flip-front">God is always with us</div><div class="flip-face flip-back">Guiding every single step we take through 2027.</div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-face flip-front">I am always proud of you</div><div class="flip-face flip-back">I see all your quiet effort and the person you’re becoming.</div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-face flip-front">You are deeply loved by me</div><div class="flip-face flip-back">Through effort, patience, and consistency every day.</div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-face flip-front">I will always support your dreams</div><div class="flip-face flip-back">Cheering loudly and believing in you always.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHAPTER II • OUR FAVORITE MOMENTS (AUTO-LOADED FROM GITHUB REPO) -->
+    <section id="moments" data-theme="theme-blush">
+      <div class="glass-card reveal">
+        <p class="chapter-kicker">Chapter II • Polaroid Memories</p>
+        <h2 class="section-title">Our Favorite Moments</h2>
+        <p class="section-sub">every day im with you will always be my favorite part</p>
+        <div id="polaroidGrid" class="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. CHAPTER III • SCRATCH-OFF LOVE VOUCHERS -->
+    <section id="scratch" data-theme="theme-blush">
+      <div class="glass-card reveal">
+        <p class="chapter-kicker">Chapter III • Surprise Vouchers</p>
+        <h2 class="section-title">Scratch-Off Love Vouchers</h2>
+        <p class="section-sub">Scratch each rose-gold foil card with your finger or mouse to reveal your 2027 voucher.</p>
+        <div id="scratchGrid" class="scratch-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. CHAPTER IV • SPINNING DATE & TREAT WHEEL -->
+    <section id="wheel" data-theme="theme-dusk">
+      <div class="glass-card reveal text-center">
+        <p class="chapter-kicker">Chapter IV • Spin for a Treat</p>
+        <h2 class="section-title">2027 Date &amp; Treat Wheel</h2>
+        <p class="section-sub">Tap the button below to spin for our next sweet date!</p>
+        <div class="wheel-stage">
+          <div class="wheel-pointer"></div>
+          <canvas id="wheelCanvas" width="320" height="320"></canvas>
+          <button id="spinCenterBtn" type="button" class="wheel-center-btn">SPIN<br />💖</button>
+        </div>
+        <button id="spinWheelBtn" type="button" class="btn-romantic">Spin the Wheel 🎡</button>
+        <div class="wheel-result">
+          <div id="wheelResultLabel" style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:#e85d8c;">Ready?</div>
+          <div id="wheelResultText" style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;margin-top:0.2rem;">Spin the wheel for a 2027 date idea!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHAPTER V • COUPLE MINI-QUIZ -->
+    <section id="quiz" data-theme="theme-dusk">
+      <div class="glass-card reveal">
+        <p class="chapter-kicker">Chapter V • Couple Trivia</p>
+        <h2 class="section-title">Cute Couple Mini-Quiz</h2>
+        <p class="section-sub">A playful little quiz celebrating us and our year together.</p>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- 6. CHAPTER VI • ARCADE SURPRISE & GOLDEN MYSTERY GIFT BOX -->
+    <section id="game" data-theme="theme-velvet">
+      <div class="glass-card reveal text-center">
+        <p class="chapter-kicker">Chapter VI • Arcade Surprise</p>
+        <h2 class="section-title">Catch the 2027 Stars &amp; Hearts</h2>
+        <p class="section-sub">Catch <strong>10</strong> glowing hearts &amp; stars in 20 seconds to unlock a Golden Mystery Gift Box!</p>
+        <div style="display:flex;justify-content:center;gap:1.5rem;font-size:0.9rem;font-weight:700;color:#f8e3be;margin-bottom:0.75rem;">
+          <span>Caught: <strong id="gameScore">0</strong>/10</span>
+          <span>Time: <strong id="gameTime">20</strong>s</span>
+        </div>
+        <div class="game-frame">
+          <canvas id="gameCanvas" width="520" height="310"></canvas>
+          <div id="gameOverlay">
+            <div id="gameStartView">
+              <div id="gameIcon" style="font-size:3rem;margin-bottom:0.4rem;">✨</div>
+              <h3 id="gameTitle" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff5f8;margin:0 0 0.4rem;">Ready to Play?</h3>
+              <p id="gameDesc" style="font-size:0.86rem;color:#fce0eb;margin:0 0 1.15rem;max-width:260px;">Tap 10 glowing stars &amp; hearts before time runs out!</p>
+              <button id="startGameBtn" type="button" class="btn-romantic">Start Game 🎮</button>
+            </div>
+
+            <!-- Interactive Golden Mystery Gift Box -->
+            <div id="giftBoxView" class="is-hidden" style="display:flex;flex-direction:column;align-items:center;">
+              <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f8e3be;margin-bottom:0.35rem;">10/10 Caught! You Won ✨</div>
+              <div style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#fff5f8;margin-bottom:1.1rem;">Tap to Unwrap Your Gift!</div>
+              <button id="mysteryGiftBtn" type="button" class="gift-box-btn" aria-label="Tap to unwrap Golden Mystery Gift Box">
+                <div class="gift-lid-wrap">
+                  <svg class="gift-bow" viewBox="0 0 60 28">
+                    <path d="M30 22 C18 2, 2 6, 8 20 C12 26, 24 24, 30 22 Z" fill="#ff85a2" stroke="#b82957" stroke-width="1.5"/>
+                    <path d="M30 22 C42 2, 58 6, 52 20 C48 26, 36 24, 30 22 Z" fill="#ff85a2" stroke="#b82957" stroke-width="1.5"/>
+                    <circle cx="30" cy="21" r="5.5" fill="#fff0f5" stroke="#b82957" stroke-width="1.5"/>
+                  </svg>
+                  <div class="gift-lid"></div>
+                </div>
+                <div class="gift-body-wrap"></div>
+              </button>
+            </div>
+
+            <!-- Golden Princess Voucher Reveal -->
+            <div id="voucherView" class="voucher-card is-hidden">
+              <span class="voucher-badge">GOLDEN PRINCESS VOUCHER</span>
+              <h3 style="font-family:'Playfair Display',serif;font-size:1.25rem;margin:0 0 0.35rem;color:#5b1d39;">Mukbang Midnights With Me</h3>
+              <p style="font-size:0.78rem;line-height:1.5;color:#7a284b;margin:0;">Redeemable anytime in 2027 for unlimited snacks, laughs, and late-night mukbang memories with me.</p>
+              <div class="voucher-code-box">
+                <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#b83260;">Voucher Code</div>
+                <div style="font-family:monospace;font-size:0.95rem;font-weight:700;color:#5b1d39;">BAOBEI-2027-MUKBANG</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.45rem;">
+                <button id="copyVoucherBtn" type="button" class="btn-romantic" style="padding:0.45rem 0.95rem;font-size:0.75rem;">Copy Voucher</button>
+                <button id="replayUnwrapBtn" type="button" class="btn-soft" style="padding:0.45rem 0.85rem;font-size:0.75rem;">Replay Unwrap</button>
+                <button id="playAgainBtn" type="button" class="btn-soft" style="padding:0.45rem 0.85rem;font-size:0.75rem;background:#5b1d39;color:#fff;border-color:#5b1d39;">Play Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CHAPTER VII • JAR OF 12 SWEET NOTES -->
+    <section id="jar" data-theme="theme-velvet">
+      <div class="glass-card reveal text-center">
+        <p class="chapter-kicker">Chapter VII • Daily Encouragement</p>
+        <h2 class="section-title">Jar of 12 Sweet Notes</h2>
+        <p class="section-sub">Tap the pink glass jar to pull out a folded note — <strong id="jarProgress">0/12 read</strong></p>
+        <button id="jarBtn" type="button" class="jar-btn" aria-label="Pull a sweet note from the jar">
+          <svg width="136" height="158" viewBox="0 0 150 175">
+            <rect x="42" y="12" width="66" height="18" rx="6" fill="#e3b778" stroke="#fff3d6" stroke-width="2"/>
+            <path d="M35 32 H115 L125 65 V148 C125 160 115 166 102 166 H48 C35 166 25 160 25 148 V65 Z" fill="rgba(255,194,217,0.28)" stroke="rgba(255,245,248,0.85)" stroke-width="2.5"/>
+            <rect x="44" y="114" width="24" height="15" rx="4" fill="#ffc2d9" transform="rotate(-12 56 121)"/>
+            <rect x="74" y="122" width="26" height="15" rx="4" fill="#f8e3be" transform="rotate(9 87 129)"/>
+            <rect x="58" y="92" width="25" height="15" rx="4" fill="#ff9eb8" transform="rotate(6 70 99)"/>
+            <rect x="82" y="98" width="22" height="14" rx="4" fill="#fff0f5" transform="rotate(-14 93 105)"/>
+          </svg>
+        </button>
+        <div id="jarPreview" style="margin-top:0.85rem;min-height:2em;font-size:0.95rem;font-weight:700;color:#f8e3be;"></div>
+      </div>
+    </section>
+
+    <!-- 8. CHAPTER VIII • OPEN WHEN MINI-ENVELOPES -->
+    <section id="letters" data-theme="theme-velvet">
+      <div class="glass-card reveal text-center">
+        <p class="chapter-kicker">Chapter VIII • Mini-Envelopes</p>
+        <h2 class="section-title">Open When…</h2>
+        <p class="section-sub">Tap any wax-sealed mini-envelope whenever you need reassurance.</p>
+        <div class="envelope-grid">
+          <button type="button" class="env-btn" data-env="0"><span class="env-seal">💌</span><span>Open when you feel tired</span></button>
+          <button type="button" class="env-btn" data-env="1"><span class="env-seal">✨</span><span>Open when you doubt yourself</span></button>
+          <button type="button" class="env-btn" data-env="2"><span class="env-seal">💗</span><span>Open when you miss me</span></button>
+          <button type="button" class="env-btn" data-env="3"><span class="env-seal">🙏</span><span>Open when you want to pray together</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CHAPTER IX • 2027 NIGHT SKY & DREAM LANTERNS -->
+    <section id="sky" data-theme="theme-dawn">
+      <div class="glass-card reveal">
+        <p class="chapter-kicker">Chapter IX • Starry Wishes</p>
+        <h2 class="section-title">2027 Night Sky &amp; Dream Lanterns</h2>
+        <p class="section-sub">Tap any glowing constellation star for a 2027 wish, then release a floating dream lantern.</p>
+        <div class="sky-box">
+          <canvas id="skyCanvas" width="600" height="220"></canvas>
+          <div id="lanternLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+        </div>
+        <p id="starMessage" class="text-center" style="font-size:0.9rem;font-weight:700;color:#f8e3be;min-height:1.5em;margin:0 0 0.85rem;">Tap a glowing star above ✨</p>
+        <div class="lantern-form">
+          <input id="lanternInput" class="lantern-input" type="text" maxlength="38" placeholder="Write a dream or prayer for 2027…" />
+          <button id="releaseLanternBtn" type="button" class="btn-romantic">Release Lantern 🏮</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CHAPTER X • FINALE & KEEPSAKE LETTER -->
+    <section id="finale" data-theme="theme-dawn">
+      <div class="glass-card reveal text-center">
+        <p class="chapter-kicker">Chapter X • Forever Yours</p>
+        <h2 class="font-script" style="font-size:clamp(2.5rem, 9vw, 3.8rem);color:#fff5f8;margin:0 0 0.35rem;">Cheers to 2027, My Pretty Princess</h2>
+        <p class="section-sub">Tap anywhere on the night sky or hit the button below to launch heart-shaped fireworks!</p>
+        <canvas id="finaleCanvas" width="640" height="260"></canvas>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+          <button id="launchFireworksBtn" type="button" class="btn-soft">🎆 Launch Heart Fireworks</button>
+          <div class="hug-wrap">
+            <div id="hugPulse1" class="hug-pulse"></div>
+            <div id="hugPulse2" class="hug-pulse"></div>
+            <button id="hugBtn" type="button" class="btn-romantic">🤍 Send a Virtual Hug</button>
+          </div>
+        </div>
+        <p id="hugConfirm" style="margin:1rem 0 0;min-height:1.5em;font-size:0.92rem;font-weight:700;color:#f8e3be;"></p>
+
+        <!-- Scrollable Keepsake Love Letter Card -->
+        <div class="keepsake-card">
+          <div style="text-align:center;margin-bottom:0.85rem;">
+            <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#e85d8c;">Keepsake Letter • 2027</span>
+            <h3 class="font-script" style="font-size:2.2rem;color:#5b1d39;margin:0.2rem 0 0;">For My Pretty Princess</h3>
+          </div>
+          <div id="keepsakeLetterBody" class="keepsake-text"></div>
+          <div style="text-align:center;">
+            <button id="copyKeepsakeBtn" type="button" class="btn-romantic">Copy Letter 📋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Scrollable Pill Nav -->
+  <nav class="bottom-nav-wrap" aria-label="Storybook chapters">
+    <div class="bottom-nav">
+      <a href="#portalGate" id="navCurtain" class="nav-btn">Curtain</a>
+      <a href="#garden" class="nav-btn is-active" data-nav="garden">Garden</a>
+      <a href="#moments" class="nav-btn" data-nav="moments">Moments</a>
+      <a href="#scratch" class="nav-btn" data-nav="scratch">Scratch</a>
+      <a href="#wheel" class="nav-btn" data-nav="wheel">Wheel</a>
+      <a href="#quiz" class="nav-btn" data-nav="quiz">Quiz</a>
+      <a href="#game" class="nav-btn" data-nav="game">Game</a>
+      <a href="#jar" class="nav-btn" data-nav="jar">Jar</a>
+      <a href="#letters" class="nav-btn" data-nav="letters">Letters</a>
+      <a href="#sky" class="nav-btn" data-nav="sky">Sky</a>
+      <a href="#finale" class="nav-btn" data-nav="finale">Finale</a>
+    </div>
+  </nav>
+
+  <!-- Modal & Toast -->
+  <div id="appModal" class="app-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modalIcon" style="font-size:2.4rem;margin-bottom:0.3rem;">💌</div>
+      <h3 id="modalTitle" style="font-family:'Playfair Display',serif;font-size:1.5rem;margin:0 0 0.5rem;"></h3>
+      <div id="modalContent"></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.55rem;margin-top:1.1rem;">
+        <button id="modalCopyBtn" type="button" class="btn-romantic is-hidden">Copy Letter 📋</button>
+        <button id="modalCloseBtn" type="button" class="btn-soft">Close 💖</button>
+      </div>
+    </div>
+  </div>
+  <div id="toastNotice"></div>
+
+  <script>
+    /* =====================================================================
+       SITE_CONFIG — PUBLIC GITHUB REPOSITORY AUTO-LOADER & CONTENT
+    ===================================================================== */
+    const SITE_CONFIG = {
+      githubOwner: 'arnaizalfejayd-png',
+      githubRepo: 'prinsisss',
+      githubBranch: 'main',
+      photos: [
+        {
+          src: 'IMG_20261129_002114.jpg',
+          group: 'together',
+          caption: 'mao ragud tawn ni picture natong duha HAHAHAHAHA',
+          title: 'Us Together',
+          date: '2026 Memory',
+          backNote: 'Even when we barely take pictures together, every moment with you is already my favorite memory.'
+        },
+        {
+          src: 'IMG_20261129_005016.jpg',
+          group: 'together',
+          caption: 'mao ragud tawn ni picture natong duha HAHAHAHAHA',
+          title: 'Night Walk Memory',
+          date: '2026 Memory',
+          backNote: 'Proof that we actually exist in the same frame — let us take way more pictures together in 2027!'
+        },
+        {
+          src: '',
+          group: 'solo',
+          caption: 'my pretty baobei',
+          title: 'My Pretty Baobei',
+          date: 'Forever Cute',
+          backNote: 'Always admiring your smile, your soft heart, and how pretty you are without even trying.'
+        },
+        {
+          src: '',
+          group: 'solo',
+          caption: 'my pretty baobei',
+          title: 'My Pretty Baobei',
+          date: 'Forever Cute',
+          backNote: 'I am so proud of you every single day. Never stop being the wonderful person you are.'
+        }
+      ],
+      voucherCode: 'BAOBEI-2027-MUKBANG',
+      fullLetter:
+`Happy New Year, my pretty princess!
+
+As we step into 2027, I want to remind you of my promise: I will always keep courting you and showing you—through my effort, patience, and consistency—just how much I love you. Loving you genuinely and making sure you feel cherished every day is something I never want to stop doing.
+
+Looking back at this past year, I’m honestly amazed by how much we’ve grown. We faced our fair share of challenges and heavy days, yet here we are—stronger, wiser, and still standing, all because we know God has been with us every single step of the way. Even when things weren’t easy, you kept showing up and giving your very best. I see all the quiet effort you put in, and I want you to know how deeply proud I am of you—not just for everything you’ve accomplished, but for the person you’re becoming.
+
+Thank you for being such a meaningful part of my life. You mean more to me than words can ever fully capture, and having you in my world makes everything brighter and lighter. Whatever dreams you’re chasing, please remember I’ll always be right here cheering for you, believing in you, and supporting you in every way I can. You never have to carry everything on your own.
+
+No matter what challenges 2027 brings our way, I will always remind you of two things: God is right here with us, guiding us through it all, and you are deeply, completely loved by me.
+
+Here’s to a new year filled with grace, growth, and even better memories ahead. Happy New Year, my pretty princess!`
+    };
+
+    (function () {
+      'use strict';
+
+      /* Toast & Clipboard */
+      const toastEl = document.getElementById('toastNotice');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+      function copyText(text, okMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          showToast(okMsg);
+        } catch (e) {
+          showToast('Copy failed — please select and copy.');
+        }
+      }
+
+      /* Populate Keepsake Letter Card */
+      document.getElementById('keepsakeLetterBody').textContent = SITE_CONFIG.fullLetter;
+      document.getElementById('copyKeepsakeBtn').addEventListener('click', () => copyText(SITE_CONFIG.fullLetter, 'Love letter copied! 💖'));
+
+      /* Web Audio API Music Box & Chimes */
+      let audioCtx = null, isMusicOn = false, musicTimer = null, noteIdx = 0;
+      const melody = [523.25, 659.25, 783.99, 987.77, 880, 659.25, 783.99, 698.46, 587.33, 783.99, 987.77, 1046.5];
+      function ensureAudio() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+      function chime(freq = 783.99, dur = 0.6, vol = 0.042) {
+        try {
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + dur + 0.05);
+        } catch (e) {}
+      }
+      document.getElementById('musicToggleBtn').addEventListener('click', () => {
+        ensureAudio();
+        isMusicOn = !isMusicOn;
+        document.getElementById('musicToggleBtn').classList.toggle('is-playing', isMusicOn);
+        document.getElementById('musicLabel').textContent = isMusicOn ? 'Music On' : 'Music Off';
+        if (isMusicOn) musicTimer = setInterval(() => chime(melody[noteIdx++ % melody.length], 1.1, 0.036), 580);
+        else clearInterval(musicTimer);
+      });
+
+      /* Modal Helper */
+      const appModal = document.getElementById('appModal');
+      const modalCopyBtn = document.getElementById('modalCopyBtn');
+      function openModal(icon, title, text, isLetter) {
+        document.getElementById('modalIcon').textContent = icon;
+        document.getElementById('modalTitle').textContent = title;
+        const content = document.getElementById('modalContent');
+        content.className = isLetter ? 'letter-scroll' : '';
+        content.style.fontSize = isLetter ? '0.98rem' : '0.95rem';
+        content.style.lineHeight = isLetter ? '1.8' : '1.65';
+        content.style.color = '#7a284b';
+        content.textContent = text;
+        modalCopyBtn.classList.toggle('is-hidden', !isLetter);
+        appModal.classList.add('is-open');
+      }
+      document.getElementById('modalCloseBtn').addEventListener('click', () => appModal.classList.remove('is-open'));
+      appModal.addEventListener('click', (e) => { if (e.target === appModal) appModal.classList.remove('is-open'); });
+      modalCopyBtn.addEventListener('click', () => copyText(SITE_CONFIG.fullLetter, 'Love letter copied! 💖'));
+      document.getElementById('openLetterTopBtn').addEventListener('click', () => {
+        ensureAudio(); chime(880, 0.5, 0.04);
+        openModal('📜', 'Happy New Year 2027, My Pretty Princess', SITE_CONFIG.fullLetter, true);
+      });
+
+      /* Ambient Canvas: Rose Petals, Sparkles & Tap Heart Bursts */
+      const fx = document.getElementById('fxCanvas'), fctx = fx.getContext('2d');
+      let W = 0, H = 0;
+      const petals = [], bursts = [];
+      const COLORS = ['#e85d8c', '#ff85a2', '#ffc2d9', '#f8e3be', '#e3b778', '#ffffff'];
+      function resizeFX() { W = fx.width = window.innerWidth; H = fx.height = window.innerHeight; }
+      function initPetals() {
+        petals.length = 0;
+        for (let i = 0; i < 18; i++) petals.push({ x: Math.random()*W, y: Math.random()*H, s: Math.random()*5+5, vy: Math.random()*0.6+0.28, vx: (Math.random()-0.5)*0.32, rot: Math.random()*6, sw: Math.random()*6, c: COLORS[i%4] });
+      }
+      function spawnBurst(x, y, n = 12) {
+        for (let i = 0; i < n; i++) {
+          const a = Math.random()*Math.PI*2, sp = Math.random()*3.8+1.2;
+          bursts.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp-0.9, s: Math.random()*6+3.5, a: 1, d: 0.022, c: COLORS[i%COLORS.length] });
+        }
+      }
+      function fxLoop() {
+        fctx.clearRect(0, 0, W, H);
+        petals.forEach(p => {
+          p.sw += 0.015; p.x += p.vx + Math.sin(p.sw)*0.3; p.y += p.vy; p.rot += 0.014;
+          if (p.y > H + 15) { p.y = -15; p.x = Math.random()*W; }
+          fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.rot); fctx.globalAlpha = 0.44;
+          fctx.fillStyle = p.c; fctx.beginPath(); fctx.ellipse(0, 0, p.s, p.s*0.55, 0, 0, Math.PI*2); fctx.fill(); fctx.restore();
+        });
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.04; b.a -= b.d;
+          if (b.a <= 0) { bursts.splice(i, 1); continue; }
+          fctx.save(); fctx.globalAlpha = b.a; fctx.fillStyle = b.c;
+          fctx.beginPath(); fctx.arc(b.x, b.y, b.s*0.42, 0, Math.PI*2); fctx.fill(); fctx.restore();
+        }
+        requestAnimationFrame(fxLoop);
+      }
+      document.addEventListener('pointerdown', (e) => {
+        if (!e.target.closest('button, a, input, canvas')) spawnBurst(e.clientX, e.clientY, 7);
+      });
+
+      /* 0. Opening Magic Curtain */
+      const gate = document.getElementById('portalGate'), seal = document.getElementById('waxSealTrigger'), ring = document.getElementById('sealRingCircle');
+      const heroMsg = 'Happy New Year 2027, My Pretty Princess ✨';
+      let opened = false, holdRAF = null, holdStart = 0;
+      function runTypewriter() {
+        const el = document.getElementById('heroTypewriter'); el.textContent = ''; let i = 0;
+        const t = setInterval(() => { el.textContent += heroMsg[i++]; if (i >= heroMsg.length) clearInterval(t); }, 42);
+      }
+      function openGate() {
+        if (opened) return;
+        opened = true; cancelAnimationFrame(holdRAF);
+        ensureAudio(); chime(783.99, 0.7, 0.05); setTimeout(() => chime(1046.5, 0.9, 0.05), 140);
+        ring.style.strokeDashoffset = '0'; gate.classList.add('is-open');
+        spawnBurst(W/2, H/2, 42);
+        setTimeout(() => { document.getElementById('heroRose').classList.add('is-bloomed'); runTypewriter(); }, 600);
+      }
+      seal.addEventListener('click', openGate);
+      seal.addEventListener('pointerdown', () => {
+        if (opened) return; holdStart = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - holdStart) / 480);
+          ring.style.strokeDashoffset = String(440 * (1 - p));
+          if (p >= 1) openGate(); else holdRAF = requestAnimationFrame(step);
+        };
+        holdRAF = requestAnimationFrame(step);
+      });
+      seal.addEventListener('pointerup', () => { if (!opened) { cancelAnimationFrame(holdRAF); ring.style.strokeDashoffset = '440'; } });
+      document.getElementById('navCurtain').addEventListener('click', (e) => {
+        e.preventDefault();
+        opened = false; ring.style.strokeDashoffset = '440'; gate.classList.remove('is-open');
+      });
+      document.getElementById('heroRose').addEventListener('click', (e) => { e.currentTarget.classList.toggle('is-bloomed'); spawnBurst(e.clientX, e.clientY, 16); chime(880, 0.5, 0.04); });
+
+      /* 1. Blooming Garden & Reminder Cards */
+      const budMessages = [
+        'We grew so much stronger and wiser together this past year.',
+        'I see all your quiet effort—I am endlessly proud of you!',
+        'God walked with us through every single step and heavy day.'
+      ];
+      const bloomed = new Set();
+      document.querySelectorAll('.garden-bud').forEach(b => b.addEventListener('click', () => {
+        ensureAudio(); chime(659.25 + Number(b.dataset.bud)*120, 0.55, 0.045);
+        b.classList.add('is-bloomed'); bloomed.add(b.dataset.bud);
+        document.getElementById('gardenCount').textContent = `${bloomed.size}/3 bloomed`;
+        document.getElementById('gardenNote').textContent = `🌸 ${budMessages[Number(b.dataset.bud)]}`;
+        const r = b.getBoundingClientRect(); spawnBurst(r.left + r.width/2, r.top + r.height/3, 14);
+      }));
+      document.querySelectorAll('.flip-card').forEach(c => c.addEventListener('click', () => {
+        ensureAudio(); chime(740, 0.35, 0.035); c.classList.toggle('is-flipped');
+      }));
+
+      /* =====================================================================
+         2. OUR FAVORITE MOMENTS — GITHUB CONTENTS API AUTO-LOADER
+      ===================================================================== */
+      const pGrid = document.getElementById('polaroidGrid');
+      const polaroidRefs = [];
+
+      function buildPolaroids() {
+        pGrid.innerHTML = '';
+        SITE_CONFIG.photos.forEach((ph, idx) => {
+          const scene = document.createElement('div');
+          scene.className = `polaroid-scene polaroid-tilt-${idx}`;
+          scene.innerHTML = `
+            <div class="polaroid-inner">
+              <div class="polaroid-face">
+                <div class="washi-tape"></div>
+                <div class="polaroid-photo-frame">
+                  <img class="polaroid-img" alt="${ph.title}" style="display:none;" />
+                  <div class="polaroid-fallback">
+                    <div style="font-size:2rem;margin-bottom:0.3rem;filter:drop-shadow(0 0 8px rgba(232,93,140,0.4));">💗</div>
+                    <div style="font-size:0.75rem;font-weight:700;">Photo loading from gallery…</div>
+                  </div>
+                </div>
+                <div class="polaroid-caption" title="${ph.caption}">${ph.caption}</div>
+                <span class="flip-heart-badge" aria-hidden="true">♡</span>
+              </div>
+              <div class="polaroid-face polaroid-back">
+                <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:#e85d8c;margin-bottom:0.45rem;">${ph.date}</div>
+                <p style="font-family:'Playfair Display',serif;font-size:0.9rem;line-height:1.55;color:#5b1d39;margin:0 0 0.7rem;">“${ph.backNote}”</p>
+                <div style="font-family:'Great Vibes',serif;font-size:1.15rem;color:#e85d8c;">${ph.caption}</div>
+              </div>
+            </div>`;
+          scene.addEventListener('click', () => {
+            ensureAudio(); chime(820, 0.35, 0.035);
+            scene.classList.toggle('is-flipped');
+          });
+          pGrid.appendChild(scene);
+          polaroidRefs.push({
+            img: scene.querySelector('.polaroid-img'),
+            fb: scene.querySelector('.polaroid-fallback')
+          });
+        });
+      }
+
+      function applyPhotoToSlot(slotIdx, primaryUrl, fallbackUrl) {
+        const ref = polaroidRefs[slotIdx];
+        if (!ref || !primaryUrl) return;
+        let triedFallback = false;
+        ref.img.onload = () => {
+          ref.img.style.display = 'block';
+          ref.fb.classList.add('is-hidden');
+        };
+        ref.img.onerror = () => {
+          if (!triedFallback && fallbackUrl) {
+            triedFallback = true;
+            ref.img.src = fallbackUrl;
+          } else {
+            ref.img.style.display = 'none';
+            ref.fb.classList.remove('is-hidden');
+          }
+        };
+        ref.img.src = primaryUrl;
+      }
+
+      async function loadRepoPhotos() {
+        const { githubOwner, githubRepo, githubBranch, photos } = SITE_CONFIG;
+        const isGithubPages = location.hostname.endsWith('github.io');
+
+        // Immediately load known filenames while GitHub API discovers all files
+        photos.forEach((ph, idx) => {
+          if (ph.src) {
+            const rawUrl = `https://raw.githubusercontent.com/${githubOwner}/${githubRepo}/${githubBranch}/${encodeURIComponent(ph.src)}`;
+            const primary = isGithubPages ? encodeURIComponent(ph.src) : rawUrl;
+            const fallback = isGithubPages ? rawUrl : rawUrl;
+            applyPhotoToSlot(idx, primary, fallback);
+          }
+        });
+
+        try {
+          const apiUrl = `https://api.github.com/repos/${githubOwner}/${githubRepo}/contents?ref=${encodeURIComponent(githubBranch)}`;
+          const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+          if (!res.ok) return;
+          const entries = await res.json();
+          if (!Array.isArray(entries)) return;
+
+          const imageFiles = entries.filter(item =>
+            item && item.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(item.name)
+          );
+
+          const sortAlpha = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+          const imgFiles = imageFiles.filter(f => /^IMG_/i.test(f.name)).sort(sortAlpha);
+          const messengerFiles = imageFiles.filter(f => /^(Messenger_creation_|messenger)/i.test(f.name)).sort(sortAlpha);
+          const otherFiles = imageFiles.filter(f => !/^IMG_/i.test(f.name) && !/^(Messenger_creation_|messenger)/i.test(f.name)).sort(sortAlpha);
+
+          const assigned = new Array(photos.length).fill(null);
+          const used = new Set();
+
+          // Assign IMG_ files to 'together' Polaroids
+          let ti = 0;
+          photos.forEach((ph, idx) => {
+            if (ph.group === 'together' && ti < imgFiles.length) {
+              assigned[idx] = imgFiles[ti++];
+              used.add(assigned[idx].name);
+            }
+          });
+
+          // Assign Messenger_creation_ files to 'solo' Polaroids
+          let mi = 0;
+          photos.forEach((ph, idx) => {
+            if (ph.group === 'solo' && mi < messengerFiles.length) {
+              assigned[idx] = messengerFiles[mi++];
+              used.add(assigned[idx].name);
+            }
+          });
+
+          // Fill any remaining unassigned slots from leftover images
+          const leftovers = [...imgFiles, ...messengerFiles, ...otherFiles].filter(f => !used.has(f.name));
+          let li = 0;
+          photos.forEach((ph, idx) => {
+            if (!assigned[idx] && li < leftovers.length) {
+              assigned[idx] = leftovers[li++];
+            }
+          });
+
+          // Render resolved files
+          assigned.forEach((file, idx) => {
+            if (!file) return;
+            const rawUrl = `https://raw.githubusercontent.com/${githubOwner}/${githubRepo}/${githubBranch}/${encodeURIComponent(file.name)}`;
+            const primary = isGithubPages ? encodeURIComponent(file.name) : (file.download_url || rawUrl);
+            const fallback = isGithubPages ? (file.download_url || rawUrl) : rawUrl;
+            applyPhotoToSlot(idx, primary, fallback);
+          });
+        } catch (err) {
+          // Known filenames already attempted above; graceful fallback remains visible if offline
+        }
+      }
+
+      buildPolaroids();
+      loadRepoPhotos();
+
+      /* 3. Scratch-Off Love Vouchers */
+      const voucherData = [
+        { label: 'Voucher #1', title: 'Mukbang midnights with me', desc: 'Late-night cravings, unlimited laughs, and quality time.' },
+        { label: 'Voucher #2', title: 'One Wish Granted', desc: 'Pick anything sweet in 2027 and consider it granted.' },
+        { label: 'Voucher #3', title: 'Unlimited Hugs & Reassurance', desc: 'Always here to hold you through every high and low.' },
+        { label: 'Voucher #4', title: "I'll Support & Cheer For You Always", desc: 'Your biggest fan in every dream you chase.' }
+      ];
+      const sGrid = document.getElementById('scratchGrid');
+      voucherData.forEach(v => {
+        const wrap = document.createElement('div');
+        wrap.className = 'scratch-wrap';
+        wrap.innerHTML = `<div style="font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#e85d8c;margin-bottom:0.2rem;">${v.label}</div><div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#5b1d39;margin-bottom:0.25rem;">${v.title}</div><div style="font-size:0.78rem;color:#7a284b;">${v.desc}</div><canvas class="scratch-canvas"></canvas>`;
+        sGrid.appendChild(wrap);
+        const cv = wrap.querySelector('canvas'), cctx = cv.getContext('2d');
+        function paintFoil() {
+          cv.width = wrap.offsetWidth || 280; cv.height = wrap.offsetHeight || 158;
+          const g = cctx.createLinearGradient(0, 0, cv.width, cv.height);
+          g.addColorStop(0, '#f6d3a0'); g.addColorStop(0.5, '#e898b4'); g.addColorStop(1, '#e3b778');
+          cctx.fillStyle = g; cctx.fillRect(0, 0, cv.width, cv.height);
+          cctx.fillStyle = '#5b1d39'; cctx.font = 'bold 14px Quicksand, sans-serif'; cctx.textAlign = 'center';
+          cctx.fillText('Scratch me ✨', cv.width/2, cv.height/2 + 5);
+        }
+        setTimeout(paintFoil, 160);
+        let drawing = false, cleared = false;
+        function scratchAt(clientX, clientY) {
+          if (!drawing || cleared) return;
+          const r = cv.getBoundingClientRect();
+          const x = clientX - r.left, y = clientY - r.top;
+          cctx.globalCompositeOperation = 'destination-out';
+          cctx.beginPath(); cctx.arc(x, y, 24, 0, Math.PI*2); cctx.fill();
+          const data = cctx.getImageData(0, 0, cv.width, cv.height).data;
+          let empty = 0; for (let i = 3; i < data.length; i += 32) { if (data[i] === 0) empty++; }
+          if (empty / (data.length / 32) > 0.45) {
+            cleared = true; cv.classList.add('is-cleared');
+            spawnBurst(r.left + r.width/2, r.top + r.height/2, 22);
+            ensureAudio(); chime(987.77, 0.55, 0.045);
+          }
+        }
+        cv.addEventListener('mousedown', (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
+        cv.addEventListener('mousemove', (e) => scratchAt(e.clientX, e.clientY));
+        window.addEventListener('mouseup', () => drawing = false);
+        cv.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; scratchAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+        cv.addEventListener('touchmove', (e) => { e.preventDefault(); scratchAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+        cv.addEventListener('touchend', () => drawing = false);
+      });
+
+      /* 4. Spinning Date & Treat Wheel */
+      const slices = [
+        { label: 'Mukbang Midnights', color: '#ffd6e7', msg: 'Mukbang midnights with me! All cravings are on me 🍜🌙' },
+        { label: 'Sweet Late-Night Talk', color: '#f8e3be', msg: 'Cozy late-night talk about our dreams & gratitude!' },
+        { label: 'Ice Cream / Milk Tea', color: '#ffadc8', msg: 'Ice cream or milk tea treat — your favorite order!' },
+        { label: 'Movie Marathon', color: '#ffe8f1', msg: 'Movie marathon night with snacks and warm hugs!' },
+        { label: 'Prayer & Gratitude', color: '#ffc2d9', msg: 'Prayer & gratitude date thanking God for us.' },
+        { label: 'Your Choice Princess!', color: '#f6d3a0', msg: 'Anything you want, my pretty princess! 👑' }
+      ];
+      const wCanvas = document.getElementById('wheelCanvas'), wctx = wCanvas.getContext('2d');
+      const cx = 160, cy = 160, radius = 152, sliceAngle = (Math.PI * 2) / slices.length;
+      slices.forEach((s, i) => {
+        const start = i * sliceAngle - Math.PI / 2;
+        wctx.beginPath(); wctx.moveTo(cx, cy);
+        wctx.arc(cx, cy, radius, start, start + sliceAngle);
+        wctx.closePath(); wctx.fillStyle = s.color; wctx.fill();
+        wctx.strokeStyle = '#ffffff'; wctx.lineWidth = 2.5; wctx.stroke();
+        wctx.save(); wctx.translate(cx, cy); wctx.rotate(start + sliceAngle / 2);
+        wctx.textAlign = 'right'; wctx.fillStyle = '#5b1d39'; wctx.font = 'bold 11px Quicksand, sans-serif';
+        wctx.fillText(s.label, radius - 12, 4); wctx.restore();
+      });
+      let wheelRot = 0, wheelBusy = false;
+      function triggerSpin() {
+        if (wheelBusy) return; wheelBusy = true; ensureAudio(); chime(659.25, 0.3, 0.04);
+        const idx = Math.floor(Math.random() * slices.length);
+        const degPer = 360 / slices.length;
+        wheelRot += 1800 + (360 - (idx * degPer + degPer / 2));
+        wCanvas.style.transform = `rotate(${wheelRot}deg)`;
+        setTimeout(() => {
+          wheelBusy = false;
+          document.getElementById('wheelResultLabel').textContent = `You landed on: ${slices[idx].label}`;
+          document.getElementById('wheelResultText').textContent = slices[idx].msg;
+          spawnBurst(W/2, H/2, 26); chime(1046.5, 0.6, 0.05);
+        }, 4600);
+      }
+      document.getElementById('spinCenterBtn').addEventListener('click', triggerSpin);
+      document.getElementById('spinWheelBtn').addEventListener('click', triggerSpin);
+
+      /* 5. Couple Mini-Quiz */
+      const quizData = [
+        { q: 'Who has guided us through every challenge this year?', opts: ['God, every single step', 'Pure luck', 'Nobody'], reply: 'Amen! God has been with us through every high and low.' },
+        { q: 'What is our dream late-night date in 2027?', opts: ['Mukbang midnights with me', 'Going to sleep early', 'Skipping snacks'], reply: 'YES! Mukbang midnights with me — unlimited laughs & cravings!' },
+        { q: 'How do I feel about you always giving your best?', opts: ['Endlessly proud of you', 'It goes unnoticed', 'Just okay'], reply: 'I see all your quiet effort and I am always so proud of you!' },
+        { q: 'What is my 2027 promise to my pretty princess?', opts: ['Always courting you patiently', 'Forgetting dates', 'Nothing'], reply: 'Through effort, patience, and consistency — always!' }
+      ];
+      let qIdx = 0, qScore = 0;
+      const qBox = document.getElementById('quizContainer');
+      function renderQuiz() {
+        if (qIdx >= quizData.length) {
+          qBox.innerHTML = `<div class="quiz-card text-center"><div style="font-size:2.6rem;margin-bottom:0.35rem;">👑</div><h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin:0 0 0.4rem;">Score: ${qScore}/${quizData.length}</h3><p style="font-size:0.9rem;color:#7a284b;margin:0 0 1rem;">Perfect match! God is with us and you are deeply loved by me in 2027.</p><button id="restartQuizBtn" type="button" class="btn-romantic">Play Again</button></div>`;
+          spawnBurst(W/2, H/2, 24);
+          document.getElementById('restartQuizBtn').addEventListener('click', () => { qIdx = 0; qScore = 0; renderQuiz(); });
+          return;
+        }
+        const q = quizData[qIdx];
+        qBox.innerHTML = `<div class="quiz-card"><div style="font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#e85d8c;margin-bottom:0.35rem;">Question ${qIdx + 1} of ${quizData.length}</div><div style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;margin-bottom:0.9rem;">${q.q}</div>${q.opts.map((o, i) => `<button type="button" class="quiz-opt" data-i="${i}">${o}</button>`).join('')}<div id="qReply" style="min-height:1.4em;margin-top:0.5rem;font-size:0.86rem;font-weight:700;color:#e85d8c;"></div></div>`;
+        qBox.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+          ensureAudio();
+          if (Number(btn.dataset.i) === 0) { qScore++; chime(880, 0.4, 0.045); } else { chime(523.25, 0.4, 0.04); }
+          document.getElementById('qReply').textContent = `💖 ${q.reply}`;
+          setTimeout(() => { qIdx++; renderQuiz(); }, 1250);
+        }));
+      }
+      renderQuiz();
+
+      /* 6. Arcade Surprise + Golden Mystery Gift Box */
+      const gc = document.getElementById('gameCanvas'), gctx = gc.getContext('2d');
+      const gOverlay = document.getElementById('gameOverlay'), gStart = document.getElementById('gameStartView');
+      const giftView = document.getElementById('giftBoxView'), vView = document.getElementById('voucherView');
+      const giftBtn = document.getElementById('mysteryGiftBtn');
+      let gActive = false, gScore = 0, gTime = 20, gTimer = null, items = [];
+      function startGame() {
+        ensureAudio();
+        gActive = true; gScore = 0; gTime = 20; items = [];
+        document.getElementById('gameScore').textContent = '0';
+        document.getElementById('gameTime').textContent = '20';
+        giftBtn.classList.remove('is-shaking', 'is-opened');
+        gOverlay.classList.add('is-hidden');
+        clearInterval(gTimer);
+        gTimer = setInterval(() => {
+          gTime--; document.getElementById('gameTime').textContent = String(gTime);
+          if (gTime <= 0) endGame(false);
+        }, 1000);
+        gLoop();
+      }
+      function endGame(won) {
+        gActive = false; clearInterval(gTimer); gOverlay.classList.remove('is-hidden');
+        if (won) {
+          gStart.classList.add('is-hidden'); vView.classList.add('is-hidden'); giftView.classList.remove('is-hidden');
+          chime(880, 0.45, 0.05); setTimeout(() => chime(1046.5, 0.65, 0.05), 140);
+          spawnBurst(W/2, H/2, 28);
+        } else {
+          giftView.classList.add('is-hidden'); vView.classList.add('is-hidden'); gStart.classList.remove('is-hidden');
+          document.getElementById('gameIcon').textContent = '💖';
+          document.getElementById('gameTitle').textContent = 'So Close, Baobei!';
+          document.getElementById('gameDesc').textContent = 'Try again to unlock your Golden Mystery Gift Box!';
+        }
+      }
+      function gLoop() {
+        if (!gActive) return;
+        gctx.clearRect(0, 0, gc.width, gc.height);
+        if (Math.random() < 0.09) items.push({ x: Math.random()*(gc.width-50)+25, y: gc.height + 18, vy: -(Math.random()*1.8+1.6), emo: Math.random()<0.5?'💖':'⭐' });
+        gctx.font = '32px sans-serif'; gctx.textAlign = 'center';
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i]; it.y += it.vy; gctx.fillText(it.emo, it.x, it.y);
+          if (it.y < -30) items.splice(i, 1);
+        }
+        requestAnimationFrame(gLoop);
+      }
+      gc.addEventListener('pointerdown', (e) => {
+        if (!gActive) return;
+        const r = gc.getBoundingClientRect();
+        const x = (e.clientX - r.left) * (gc.width / r.width), y = (e.clientY - r.top) * (gc.height / r.height);
+        for (let i = items.length - 1; i >= 0; i--) {
+          if (Math.hypot(items[i].x - x, items[i].y - y) < 42) {
+            items.splice(i, 1); gScore++; document.getElementById('gameScore').textContent = String(gScore);
+            chime(920, 0.25, 0.04); spawnBurst(e.clientX, e.clientY, 8);
+            if (gScore >= 10) endGame(true);
+            break;
+          }
+        }
+      });
+      document.getElementById('startGameBtn').addEventListener('click', startGame);
+      giftBtn.addEventListener('click', () => {
+        if (giftBtn.classList.contains('is-opened')) return;
+        ensureAudio(); giftBtn.classList.add('is-shaking'); chime(659.25, 0.35, 0.05);
+        setTimeout(() => {
+          giftBtn.classList.remove('is-shaking'); giftBtn.classList.add('is-opened');
+          const r = giftBtn.getBoundingClientRect(); spawnBurst(r.left + r.width/2, r.top + r.height/3, 52);
+          chime(987.77, 0.55, 0.05); setTimeout(() => chime(1318.5, 0.8, 0.05), 120);
+          setTimeout(() => { giftView.classList.add('is-hidden'); vView.classList.remove('is-hidden'); }, 520);
+        }, 560);
+      });
+      document.getElementById('copyVoucherBtn').addEventListener('click', () => copyText(SITE_CONFIG.voucherCode, 'Voucher copied: ' + SITE_CONFIG.voucherCode));
+      document.getElementById('replayUnwrapBtn').addEventListener('click', () => { vView.classList.add('is-hidden'); giftBtn.classList.remove('is-shaking', 'is-opened'); giftView.classList.remove('is-hidden'); });
+      document.getElementById('playAgainBtn').addEventListener('click', startGame);
+
+      /* 7. Jar of 12 Sweet Notes */
+      const jarNotes = [
+        'Mukbang midnights with me soon — pick all your cravings! 🍜🌙',
+        'God is faithful and walking with us into 2027.',
+        'I am endlessly proud of your quiet effort and growth this year.',
+        'Whatever dreams you chase, I am always cheering for you.',
+        'You never have to carry heavy days alone.',
+        'I will always keep courting you with effort, patience, and consistency.',
+        'Thank you for being such a bright part of my life.',
+        'You are doing your very best — and that is more than enough.',
+        'God has good plans ahead for us in 2027.',
+        'My favorite smile belongs to you, my pretty baobei.',
+        'You are deeply, completely loved by me.',
+        'Here’s to more laughs, prayers, and memories together!'
+      ];
+      const readSet = new Set();
+      const jarBtn = document.getElementById('jarBtn');
+      jarBtn.addEventListener('click', () => {
+        ensureAudio(); chime(987.77, 0.45, 0.045);
+        jarBtn.classList.add('is-shaking');
+        const idx = Math.floor(Math.random() * jarNotes.length);
+        readSet.add(idx);
+        const note = jarNotes[idx];
+        setTimeout(() => {
+          jarBtn.classList.remove('is-shaking');
+          document.getElementById('jarProgress').textContent = `${readSet.size}/12 read`;
+          document.getElementById('jarPreview').textContent = `“${note}”`;
+          openModal('🫙', `Sweet Note (${readSet.size}/12)`, note, false);
+        }, 380);
+      });
+
+      /* 8. Open When Mini-Envelopes */
+      const openWhenNotes = [
+        { title: 'Open when you feel tired', text: 'Rest peacefully, my pretty princess. You have been giving your very best, and God sees every quiet effort you make. Take a deep breath — I am right here with you.' },
+        { title: 'Open when you doubt yourself', text: 'Look back at how much you grew this past year. You are stronger, braver, and more capable than you realize. I believe in your dreams completely.' },
+        { title: 'Open when you miss me', text: 'I am probably thinking of you with the biggest smile too. Sending you the warmest hug until our next laugh and mukbang midnights with me!' },
+        { title: 'Open when you want to pray together', text: 'Lord, thank You for carrying us through every challenge and blessing us with each other. Guide our steps in 2027, protect her heart, bless her dreams, and keep us anchored in Your love. Amen.' }
+      ];
+      document.querySelectorAll('.env-btn').forEach(btn => btn.addEventListener('click', () => {
+        ensureAudio(); chime(783.99, 0.45, 0.04);
+        const item = openWhenNotes[Number(btn.dataset.env)];
+        openModal('💌', item.title, item.text, false);
+      }));
+
+      /* 9. 2027 Night Sky Constellation & Dream Lanterns */
+      const sCanvas = document.getElementById('skyCanvas'), sctx = sCanvas.getContext('2d');
+      const stars = [
+        { x: 90, y: 120, msg: 'Faith: God guides every step we take in 2027.' },
+        { x: 200, y: 65, msg: 'Growth: Stronger, wiser, and still standing together.' },
+        { x: 305, y: 105, msg: 'Pride: Always proud of you giving your very best.' },
+        { x: 410, y: 60, msg: 'Dreams: Cheering and supporting every dream in your heart.' },
+        { x: 515, y: 125, msg: 'Love: Deeply, completely loved by me every single day.' }
+      ];
+      function drawSky() {
+        sctx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+        for (let i = 0; i < 40; i++) {
+          sctx.fillStyle = 'rgba(255,245,214,0.35)';
+          sctx.beginPath(); sctx.arc((i*97)%600, (i*53)%220, (i%3===0?1.8:1), 0, Math.PI*2); sctx.fill();
+        }
+        sctx.strokeStyle = 'rgba(248,227,190,0.45)'; sctx.lineWidth = 1.5; sctx.setLineDash([5, 6]);
+        sctx.beginPath(); stars.forEach((s, i) => i === 0 ? sctx.moveTo(s.x, s.y) : sctx.lineTo(s.x, s.y)); sctx.stroke(); sctx.setLineDash([]);
+        stars.forEach(s => {
+          sctx.fillStyle = 'rgba(255,133,162,0.28)'; sctx.beginPath(); sctx.arc(s.x, s.y, 16, 0, Math.PI*2); sctx.fill();
+          sctx.fillStyle = '#fff5d6'; sctx.beginPath(); sctx.arc(s.x, s.y, 6, 0, Math.PI*2); sctx.fill();
+        });
+      }
+      drawSky();
+      sCanvas.addEventListener('pointerdown', (e) => {
+        const r = sCanvas.getBoundingClientRect();
+        const x = (e.clientX - r.left) * (sCanvas.width / r.width), y = (e.clientY - r.top) * (sCanvas.height / r.height);
+        const hit = stars.find(s => Math.hypot(s.x - x, s.y - y) < 34);
+        if (hit) {
+          ensureAudio(); chime(1046.5, 0.5, 0.045);
+          document.getElementById('starMessage').textContent = `✨ ${hit.msg}`;
+          spawnBurst(e.clientX, e.clientY, 14);
+        }
+      });
+      const lLayer = document.getElementById('lanternLayer');
+      function addLantern(txt, leftPct) {
+        const el = document.createElement('div');
+        el.className = 'sky-lantern'; el.style.left = `${leftPct}%`;
+        el.innerHTML = `<div class="lantern-body">${txt}</div>`;
+        lLayer.appendChild(el);
+      }
+      try {
+        JSON.parse(localStorage.getItem('love2027_lanterns_v3') || '[]').slice(-6).forEach((t, i) => addLantern(t, 12 + i * 15));
+      } catch (e) {}
+      document.getElementById('releaseLanternBtn').addEventListener('click', () => {
+        const inp = document.getElementById('lanternInput'), v = inp.value.trim();
+        if (!v) return;
+        inp.value = ''; addLantern(v, 10 + Math.random() * 76);
+        try {
+          const arr = JSON.parse(localStorage.getItem('love2027_lanterns_v3') || '[]');
+          arr.push(v); localStorage.setItem('love2027_lanterns_v3', JSON.stringify(arr.slice(-10)));
+        } catch (e) {}
+        ensureAudio(); chime(880, 0.55, 0.04); showToast('Dream lantern released into 2027! 🏮');
+      });
+
+      /* 10. Heart-Shaped Fireworks Finale & Virtual Hug */
+      const fCanvas = document.getElementById('finaleCanvas'), fiCtx = fCanvas.getContext('2d');
+      const heartFW = [];
+      function launchHeart(cx, cy) {
+        const col = COLORS[Math.floor(Math.random() * 4)];
+        for (let i = 0; i < 36; i++) {
+          const t = (Math.PI * 2 * i) / 36;
+          const hx = 16 * Math.pow(Math.sin(t), 3), hy = -(13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t));
+          heartFW.push({ x: cx, y: cy, vx: hx * 0.22, vy: hy * 0.22, a: 1, d: 0.013, c: i % 4 === 0 ? '#f8e3be' : col, s: 2.3 });
+        }
+        chime(660 + Math.random() * 320, 0.5, 0.032);
+      }
+      function finaleLoop() {
+        fiCtx.fillStyle = 'rgba(36, 12, 36, 0.22)';
+        fiCtx.fillRect(0, 0, fCanvas.width, fCanvas.height);
+        for (let i = heartFW.length - 1; i >= 0; i--) {
+          const p = heartFW[i];
+          p.vx *= 0.97; p.vy = p.vy * 0.97 + 0.03; p.x += p.vx; p.y += p.vy; p.a -= p.d;
+          if (p.a <= 0) { heartFW.splice(i, 1); continue; }
+          fiCtx.save(); fiCtx.globalAlpha = p.a; fiCtx.fillStyle = p.c; fiCtx.shadowColor = p.c; fiCtx.shadowBlur = 8;
+          fiCtx.beginPath(); fiCtx.arc(p.x, p.y, p.s, 0, Math.PI * 2); fiCtx.fill(); fiCtx.restore();
+        }
+        requestAnimationFrame(finaleLoop);
+      }
+      fCanvas.addEventListener('pointerdown', (e) => {
+        ensureAudio();
+        const r = fCanvas.getBoundingClientRect();
+        launchHeart((e.clientX - r.left) * (fCanvas.width / r.width), (e.clientY - r.top) * (fCanvas.height / r.height));
+      });
+      document.getElementById('launchFireworksBtn').addEventListener('click', () => {
+        ensureAudio();
+        for (let i = 0; i < 4; i++) setTimeout(() => launchHeart(110 + Math.random() * 420, 65 + Math.random() * 110), i * 240);
+      });
+      setInterval(() => launchHeart(100 + Math.random() * 440, 65 + Math.random() * 110), 2500);
+
+      document.getElementById('hugBtn').addEventListener('click', () => {
+        ensureAudio(); chime(523.25, 0.5, 0.045); setTimeout(() => chime(659.25, 0.65, 0.045), 140);
+        const p1 = document.getElementById('hugPulse1'), p2 = document.getElementById('hugPulse2');
+        p1.classList.remove('is-pulsing'); p2.classList.remove('is-pulsing');
+        void p1.offsetWidth;
+        p1.classList.add('is-pulsing'); setTimeout(() => p2.classList.add('is-pulsing'), 180);
+        document.getElementById('hugConfirm').textContent = 'Sending you the warmest hug across the miles — God is with us & I love you always, my pretty princess! 🤍';
+        spawnBurst(W/2, H*0.65, 22);
+        try { if (navigator.vibrate) navigator.vibrate([70, 40, 110]); } catch (e) {}
+      });
+
+      /* Scroll Theme Morph, Active Nav & Reveals */
+      const navBtns = document.querySelectorAll('.nav-btn[data-nav]');
+      const secObs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            document.body.className = en.target.dataset.theme || 'theme-blush';
+            navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.nav === en.target.id));
+          }
+        });
+      }, { threshold: 0.25 });
+      document.querySelectorAll('section[data-theme]').forEach(s => secObs.observe(s));
+
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+      window.addEventListener('scroll', () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        document.getElementById('scrollRibbon').style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+      });
+
+      window.addEventListener('resize', () => { resizeFX(); initPetals(); });
+      window.onload = () => { resizeFX(); initPetals(); fxLoop(); finaleLoop(); };
+    })();
+  </script>
+</body>
+</html>
